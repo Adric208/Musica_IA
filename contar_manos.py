@@ -88,4 +88,3 @@ print("Total:", total)
 print("Correctas:", validas)
 print("Por revisar:", total - validas)
 print("Reportes guardados en:", reportes)
-w

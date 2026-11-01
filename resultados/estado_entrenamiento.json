@@ -1,0 +1,6 @@
+{
+  "version": "64fed0fc2ac8076c21fb32e42930c7cc6d9ec00902edba2895aa753f76a3b0fd",
+  "pesos": "resultados/notas/weights/best.pt",
+  "origen": "yolo26n.pt",
+  "epocas_maximas": 50
+}
