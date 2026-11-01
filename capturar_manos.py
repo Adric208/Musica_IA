@@ -16,9 +16,11 @@ if not modelo.exists():
 uniones = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7), (7, 8), (5, 9), (9, 10), (10, 11), (11, 12), (9, 13), (13, 14), (14, 15), (15, 16), (13, 17), (17, 18), (18, 19), (19, 20), (0, 17)]
 def guardar(foto, nota, numero=None, cuadro=None):
     cantidad = 1
-    while (fotos / f"{nota}_{cantidad:03d}.jpg").exists():
+    while True:
+        nombre_archivo = f"{nota}_{persona}_{cantidad:03d}"
+        if not (fotos / f"{nombre_archivo}.jpg").exists() and not (etiquetas / f"{nombre_archivo}.txt").exists():
+            break
         cantidad += 1
-    nombre = f"{nota}_{cantidad:03d}"
     alto, ancho = foto.shape[:2]
     texto = ""
     if cuadro is not None:
@@ -26,16 +28,23 @@ def guardar(foto, nota, numero=None, cuadro=None):
         cx = (x + w / 2) / ancho
         cy = (y + h / 2) / alto
         texto = f"{numero} {cx:.6f} {cy:.6f} {w/ancho:.6f} {h/alto:.6f}\n"
-    if cv2.imwrite(str(fotos / f"{nombre}.jpg"), foto):
-        (etiquetas / f"{nombre}.txt").write_text(texto, encoding="utf-8")
-        print("Guardada:", nombre)
-    else:
+    archivo_foto = fotos / f"{nombre_archivo}.jpg"
+    archivo_etiqueta = etiquetas / f"{nombre_archivo}.txt"
+    if not cv2.imwrite(str(archivo_foto), foto):
         print("No se pudo guardar la foto")
-camara, nombre = elegir_camara()
+        return
+    try:
+        archivo_etiqueta.write_text(texto, encoding="utf-8")
+        print("Guardada:", nombre_archivo)
+    except OSError as error:
+        archivo_foto.unlink(missing_ok=True)
+        print("No se pudo guardar la etiqueta:", error)
+camara, nombre, persona = elegir_camara()
 if camara is None:
-    print("No se selecciono ninguna camara")
+    print("No se selecciono ninguna camara o participante")
     raise SystemExit
 print("Usando:", nombre)
+print("Tomando fotos:", persona.capitalize())
 print("1=DO 2=RE 3=MI 4=FA 5=SOL 6=LA 7=SI")
 print("0=Fondo sin mano | ESC=Salir")
 opciones = mp.tasks.vision.HandLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(modelo)), running_mode=mp.tasks.vision.RunningMode.VIDEO, num_hands=1, min_hand_detection_confidence=0.6, min_hand_presence_confidence=0.6, min_tracking_confidence=0.6)
@@ -71,17 +80,18 @@ try:
                 y2 = min(alto, max(p[1] for p in puntos) + 23)
                 cuadro = (x1, y1, x2 - x1, y2 - y1)
                 cv2.rectangle(pantalla, (x1, y1), (x2, y2), (0, 240, 0), 2)
-                cv2.putText(pantalla, "MANO DETECTADA", (10, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
+                cv2.putText(pantalla, "MANO DETECTADA", (10, 115), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
             else:
-                cv2.putText(pantalla, "MUESTRA TU MANO", (10, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 140, 255), 2)
+                cv2.putText(pantalla, "MUESTRA TU MANO", (10, 115), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 140, 255), 2)
             ahora = time.perf_counter()
             cambio = ahora - anterior
             anterior = ahora
             if cambio > 0:
                 fps = fps * 0.85 + (1 / cambio) * 0.15 if fps else 1 / cambio
-            cv2.rectangle(pantalla, (0, 0), (ancho, 74), (25, 25, 25), -1)
-            cv2.putText(pantalla, "1-7: NOTAS | 0: FONDO | ESC: SALIR", (10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
-            cv2.putText(pantalla, f"FPS: {fps:.1f}", (10, 57), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2)
+            cv2.rectangle(pantalla, (0, 0), (ancho, 90), (25, 25, 25), -1)
+            cv2.putText(pantalla, f"Capturando: {persona.capitalize()}", (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+            cv2.putText(pantalla, "1-7: NOTAS | 0: FONDO | ESC: SALIR", (10, 51), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
+            cv2.putText(pantalla, f"FPS: {fps:.1f}", (10, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2)
             cv2.imshow("Capturar manos", pantalla)
             tecla = cv2.waitKey(1) & 0xFF
             if tecla == 27:
