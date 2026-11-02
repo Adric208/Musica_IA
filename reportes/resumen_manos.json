@@ -8,11 +8,11 @@
         "la",
         "si"
     ],
-    "total_fotos": 2751,
-    "fotos_correctas": 2751,
+    "total_fotos": 2752,
+    "fotos_correctas": 2752,
     "fotos_por_revisar": 0,
     "conteo": {
-        "do": 344,
+        "do": 345,
         "re": 398,
         "mi": 307,
         "fa": 329,
@@ -22,7 +22,7 @@
         "fondo": 289
     },
     "correctas": {
-        "do": 344,
+        "do": 345,
         "re": 398,
         "mi": 307,
         "fa": 329,
