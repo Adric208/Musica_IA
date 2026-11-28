@@ -8,28 +8,28 @@
         "la",
         "si"
     ],
-    "total_fotos": 6280,
-    "fotos_correctas": 6280,
+    "total_fotos": 9185,
+    "fotos_correctas": 9185,
     "fotos_por_revisar": 0,
     "conteo": {
-        "do": 691,
-        "re": 817,
-        "mi": 740,
-        "fa": 827,
-        "sol": 819,
-        "la": 1101,
-        "si": 993,
-        "fondo": 292
+        "do": 817,
+        "re": 1254,
+        "mi": 1143,
+        "fa": 1208,
+        "sol": 1189,
+        "la": 1676,
+        "si": 1370,
+        "fondo": 528
     },
     "correctas": {
-        "do": 691,
-        "re": 817,
-        "mi": 740,
-        "fa": 827,
-        "sol": 819,
-        "la": 1101,
-        "si": 993,
-        "fondo": 292
+        "do": 817,
+        "re": 1254,
+        "mi": 1143,
+        "fa": 1208,
+        "sol": 1189,
+        "la": 1676,
+        "si": 1370,
+        "fondo": 528
     },
     "carpetas": {
         "images": "manos/images",

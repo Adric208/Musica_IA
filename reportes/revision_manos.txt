@@ -1,18 +1,18 @@
 REPORTE DEL DATASET DE MANOS
 ========================================
-Total de fotografias: 6280
-Fotografias correctas: 6280
+Total de fotografias: 9185
+Fotografias correctas: 9185
 Fotografias por revisar: 0
 
 FOTOGRAFIAS POR CLASE
-DO: 691 registradas, 691 correctas
-RE: 817 registradas, 817 correctas
-MI: 740 registradas, 740 correctas
-FA: 827 registradas, 827 correctas
-SOL: 819 registradas, 819 correctas
-LA: 1101 registradas, 1101 correctas
-SI: 993 registradas, 993 correctas
-FONDO: 292 registradas, 292 correctas
+DO: 817 registradas, 817 correctas
+RE: 1254 registradas, 1254 correctas
+MI: 1143 registradas, 1143 correctas
+FA: 1208 registradas, 1208 correctas
+SOL: 1189 registradas, 1189 correctas
+LA: 1676 registradas, 1676 correctas
+SI: 1370 registradas, 1370 correctas
+FONDO: 528 registradas, 528 correctas
 
 PROBLEMAS ENCONTRADOS
 No se encontraron problemas

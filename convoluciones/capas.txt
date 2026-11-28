@@ -1,4 +1,4 @@
-modelo: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas\weights\best.pt
+modelo: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas-2\weights\best.pt
 fotografia: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\Musica_IA\manos\images\do_001.jpg
 convoluciones registradas: 126
 convoluciones ejecutadas: 126
@@ -459,10 +459,10 @@ model.23.one2one_cv3.2.1.1.conv | Conv2d | parametros propios: 6400
 model.23.one2one_cv3.2.1.1.bn | BatchNorm2d | parametros propios: 160
 model.23.one2one_cv3.2.2 | Conv2d | parametros propios: 567
 
-registro de entrenamiento: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas\results.csv
-epocas registradas: 50
-train/box_loss: inicio 1.08617 | final 0.22157
-train/cls_loss: inicio 9.78127 | final 0.11998
-metrics/mAP50(B): inicio 0.76833 | final 0.95474
-metrics/precision(B): inicio 0.70157 | final 0.93976
-metrics/recall(B): inicio 0.80254 | final 0.91889
+registro de entrenamiento: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas-2\results.csv
+epocas registradas: 20
+train/box_loss: inicio 0.76292 | final 0.30705
+train/cls_loss: inicio 1.03967 | final 0.158
+metrics/mAP50(B): inicio 0.96431 | final 0.97093
+metrics/precision(B): inicio 0.94893 | final 0.96301
+metrics/recall(B): inicio 0.93341 | final 0.97634

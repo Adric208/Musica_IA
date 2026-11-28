@@ -1,6 +1,6 @@
 {
-  "version": "20e2c76b82600f1cd4db059ab12d6118e2872a01054598461db03ae3d4134891",
-  "pesos": "resultados/notas-2/weights/best.pt",
-  "origen": "C:\\Users\\minec\\Downloads\\IA_cazador_genetico_equipo_deep\\Musica_IA\\resultados\\notas\\weights\\best.pt",
+  "version": "bdbb3d8bd3903c8a9ad10f557a9bf5c2253627be8f9db5dd0a9d3899bb891cd7",
+  "pesos": "resultados/notas-3/weights/best.pt",
+  "origen": "C:\\Users\\minec\\Downloads\\IA_cazador_genetico_equipo_deep\\Musica_IA\\resultados\\notas-2\\weights\\best.pt",
   "epocas_maximas": 20
 }
