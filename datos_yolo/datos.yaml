@@ -1,4 +1,4 @@
-path: "C:/Users/minec/Downloads/IA_cazador_genetico_equipo_deep/Musica_IA/datos_yolo"
+path: "C:/Users/minec/Downloads/IA_cazador_genetico_equipo_deep/IA_cazador_genetico_equipo_deep/Musica_IA/datos_yolo"
 train: train/images
 val: val/images
 test: test/images
