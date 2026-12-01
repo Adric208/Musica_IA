@@ -1,0 +1,635 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Convoluciones de YOLO</title>
+<style>body{font-family:Arial,sans-serif;max-width:1000px;margin:35px auto;padding:0 18px;line-height:1.5;background:#f8fafc;color:#172033}section{background:white;padding:18px;margin:18px 0;border:1px solid #d7dce4;border-radius:12px}img{max-width:100%;height:auto}small{color:#526076}</style>
+<h1>Convoluciones del modelo</h1><p>Modelo: best.pt | Foto: do_001.jpg</p>
+<p>Las imagenes muestran los valores de los filtros y las respuestas internas a la foto. Los colores se normalizan por separado para poder observar las formas: <b>no son probabilidades ni muestran directamente la nota reconocida</b>.</p>
+<section><h3>1. model.0.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 3 a 16 | Pesos: 432</p>
+<small>Entrada: (1, 3, 512, 512) | Salida: (1, 16, 256, 256)</small>
+<p><img src="conv_001.jpg" alt="Mapas de activacion de model.0.conv"></p>
+</section>
+<section><h3>2. model.1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 16 a 32 | Pesos: 4,608</p>
+<small>Entrada: (1, 16, 256, 256) | Salida: (1, 32, 128, 128)</small>
+<p><img src="conv_002.jpg" alt="Mapas de activacion de model.1.conv"></p>
+</section>
+<section><h3>3. model.2.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 1,024</p>
+<small>Entrada: (1, 32, 128, 128) | Salida: (1, 32, 128, 128)</small>
+<p><img src="conv_003.jpg" alt="Mapas de activacion de model.2.cv1.conv"></p>
+</section>
+<section><h3>4. model.2.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 48 a 64 | Pesos: 3,072</p>
+<small>Entrada: (1, 48, 128, 128) | Salida: (1, 64, 128, 128)</small>
+<p><img src="conv_004.jpg" alt="Mapas de activacion de model.2.cv2.conv"></p>
+</section>
+<section><h3>5. model.2.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 8 | Pesos: 1,152</p>
+<small>Entrada: (1, 16, 128, 128) | Salida: (1, 8, 128, 128)</small>
+<p><img src="conv_005.jpg" alt="Mapas de activacion de model.2.m.0.cv1.conv"></p>
+</section>
+<section><h3>6. model.2.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 8 a 16 | Pesos: 1,152</p>
+<small>Entrada: (1, 8, 128, 128) | Salida: (1, 16, 128, 128)</small>
+<p><img src="conv_006.jpg" alt="Mapas de activacion de model.2.m.0.cv2.conv"></p>
+</section>
+<section><h3>7. model.3.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 128, 128) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_007.jpg" alt="Mapas de activacion de model.3.conv"></p>
+</section>
+<section><h3>8. model.4.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 4,096</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_008.jpg" alt="Mapas de activacion de model.4.cv1.conv"></p>
+</section>
+<section><h3>9. model.4.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 96 a 128 | Pesos: 12,288</p>
+<small>Entrada: (1, 96, 64, 64) | Salida: (1, 128, 64, 64)</small>
+<p><img src="conv_009.jpg" alt="Mapas de activacion de model.4.cv2.conv"></p>
+</section>
+<section><h3>10. model.4.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 16 | Pesos: 4,608</p>
+<small>Entrada: (1, 32, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_010.jpg" alt="Mapas de activacion de model.4.m.0.cv1.conv"></p>
+</section>
+<section><h3>11. model.4.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 32 | Pesos: 4,608</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 32, 64, 64)</small>
+<p><img src="conv_011.jpg" alt="Mapas de activacion de model.4.m.0.cv2.conv"></p>
+</section>
+<section><h3>12. model.5.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 128 a 128 | Pesos: 147,456</p>
+<small>Entrada: (1, 128, 64, 64) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_012.jpg" alt="Mapas de activacion de model.5.conv"></p>
+</section>
+<section><h3>13. model.6.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 16,384</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_013.jpg" alt="Mapas de activacion de model.6.cv1.conv"></p>
+</section>
+<section><h3>14. model.6.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 192 a 128 | Pesos: 24,576</p>
+<small>Entrada: (1, 192, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_014.jpg" alt="Mapas de activacion de model.6.cv2.conv"></p>
+</section>
+<section><h3>15. model.6.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_015.jpg" alt="Mapas de activacion de model.6.m.0.cv1.conv"></p>
+</section>
+<section><h3>16. model.6.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_016.jpg" alt="Mapas de activacion de model.6.m.0.cv2.conv"></p>
+</section>
+<section><h3>17. model.6.m.0.cv3.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 4,096</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 64, 32, 32)</small>
+<p><img src="conv_017.jpg" alt="Mapas de activacion de model.6.m.0.cv3.conv"></p>
+</section>
+<section><h3>18. model.6.m.0.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_018.jpg" alt="Mapas de activacion de model.6.m.0.m.0.cv1.conv"></p>
+</section>
+<section><h3>19. model.6.m.0.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_019.jpg" alt="Mapas de activacion de model.6.m.0.m.0.cv2.conv"></p>
+</section>
+<section><h3>20. model.6.m.0.m.1.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_020.jpg" alt="Mapas de activacion de model.6.m.0.m.1.cv1.conv"></p>
+</section>
+<section><h3>21. model.6.m.0.m.1.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_021.jpg" alt="Mapas de activacion de model.6.m.0.m.1.cv2.conv"></p>
+</section>
+<section><h3>22. model.7.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 128 a 256 | Pesos: 294,912</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_022.jpg" alt="Mapas de activacion de model.7.conv"></p>
+</section>
+<section><h3>23. model.8.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 256 | Pesos: 65,536</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_023.jpg" alt="Mapas de activacion de model.8.cv1.conv"></p>
+</section>
+<section><h3>24. model.8.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 384 a 256 | Pesos: 98,304</p>
+<small>Entrada: (1, 384, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_024.jpg" alt="Mapas de activacion de model.8.cv2.conv"></p>
+</section>
+<section><h3>25. model.8.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 64 | Pesos: 8,192</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_025.jpg" alt="Mapas de activacion de model.8.m.0.cv1.conv"></p>
+</section>
+<section><h3>26. model.8.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 64 | Pesos: 8,192</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_026.jpg" alt="Mapas de activacion de model.8.m.0.cv2.conv"></p>
+</section>
+<section><h3>27. model.8.m.0.cv3.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 16,384</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_027.jpg" alt="Mapas de activacion de model.8.m.0.cv3.conv"></p>
+</section>
+<section><h3>28. model.8.m.0.m.0.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_028.jpg" alt="Mapas de activacion de model.8.m.0.m.0.cv1.conv"></p>
+</section>
+<section><h3>29. model.8.m.0.m.0.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_029.jpg" alt="Mapas de activacion de model.8.m.0.m.0.cv2.conv"></p>
+</section>
+<section><h3>30. model.8.m.0.m.1.cv1.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_030.jpg" alt="Mapas de activacion de model.8.m.0.m.1.cv1.conv"></p>
+</section>
+<section><h3>31. model.8.m.0.m.1.cv2.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_031.jpg" alt="Mapas de activacion de model.8.m.0.m.1.cv2.conv"></p>
+</section>
+<section><h3>32. model.9.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 128 | Pesos: 32,768</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_032.jpg" alt="Mapas de activacion de model.9.cv1.conv"></p>
+</section>
+<section><h3>33. model.9.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 512 a 256 | Pesos: 131,072</p>
+<small>Entrada: (1, 512, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_033.jpg" alt="Mapas de activacion de model.9.cv2.conv"></p>
+</section>
+<section><h3>34. model.10.cv1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 256 | Pesos: 65,536</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_034.jpg" alt="Mapas de activacion de model.10.cv1.conv"></p>
+</section>
+<section><h3>35. model.10.cv2.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 256 | Pesos: 65,536</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_035.jpg" alt="Mapas de activacion de model.10.cv2.conv"></p>
+</section>
+<section><h3>36. model.10.m.0.attn.qkv.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 256 | Pesos: 32,768</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_036.jpg" alt="Mapas de activacion de model.10.m.0.attn.qkv.conv"></p>
+</section>
+<section><h3>37. model.10.m.0.attn.proj.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 16,384</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_037.jpg" alt="Mapas de activacion de model.10.m.0.attn.proj.conv"></p>
+</section>
+<section><h3>38. model.10.m.0.attn.pe.conv (backbone)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 1,152</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_038.jpg" alt="Mapas de activacion de model.10.m.0.attn.pe.conv"></p>
+</section>
+<section><h3>39. model.10.m.0.ffn.0.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 256 | Pesos: 32,768</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_039.jpg" alt="Mapas de activacion de model.10.m.0.ffn.0.conv"></p>
+</section>
+<section><h3>40. model.10.m.0.ffn.1.conv (backbone)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 128 | Pesos: 32,768</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_040.jpg" alt="Mapas de activacion de model.10.m.0.ffn.1.conv"></p>
+</section>
+<section><h3>41. model.13.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 384 a 128 | Pesos: 49,152</p>
+<small>Entrada: (1, 384, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_041.jpg" alt="Mapas de activacion de model.13.cv1.conv"></p>
+</section>
+<section><h3>42. model.13.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 192 a 128 | Pesos: 24,576</p>
+<small>Entrada: (1, 192, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_042.jpg" alt="Mapas de activacion de model.13.cv2.conv"></p>
+</section>
+<section><h3>43. model.13.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_043.jpg" alt="Mapas de activacion de model.13.m.0.cv1.conv"></p>
+</section>
+<section><h3>44. model.13.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_044.jpg" alt="Mapas de activacion de model.13.m.0.cv2.conv"></p>
+</section>
+<section><h3>45. model.13.m.0.cv3.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 4,096</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 64, 32, 32)</small>
+<p><img src="conv_045.jpg" alt="Mapas de activacion de model.13.m.0.cv3.conv"></p>
+</section>
+<section><h3>46. model.13.m.0.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_046.jpg" alt="Mapas de activacion de model.13.m.0.m.0.cv1.conv"></p>
+</section>
+<section><h3>47. model.13.m.0.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_047.jpg" alt="Mapas de activacion de model.13.m.0.m.0.cv2.conv"></p>
+</section>
+<section><h3>48. model.13.m.0.m.1.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_048.jpg" alt="Mapas de activacion de model.13.m.0.m.1.cv1.conv"></p>
+</section>
+<section><h3>49. model.13.m.0.m.1.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_049.jpg" alt="Mapas de activacion de model.13.m.0.m.1.cv2.conv"></p>
+</section>
+<section><h3>50. model.16.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 64 | Pesos: 16,384</p>
+<small>Entrada: (1, 256, 64, 64) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_050.jpg" alt="Mapas de activacion de model.16.cv1.conv"></p>
+</section>
+<section><h3>51. model.16.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 96 a 64 | Pesos: 6,144</p>
+<small>Entrada: (1, 96, 64, 64) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_051.jpg" alt="Mapas de activacion de model.16.cv2.conv"></p>
+</section>
+<section><h3>52. model.16.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 32 a 16 | Pesos: 512</p>
+<small>Entrada: (1, 32, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_052.jpg" alt="Mapas de activacion de model.16.m.0.cv1.conv"></p>
+</section>
+<section><h3>53. model.16.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 32 a 16 | Pesos: 512</p>
+<small>Entrada: (1, 32, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_053.jpg" alt="Mapas de activacion de model.16.m.0.cv2.conv"></p>
+</section>
+<section><h3>54. model.16.m.0.cv3.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 1,024</p>
+<small>Entrada: (1, 32, 64, 64) | Salida: (1, 32, 64, 64)</small>
+<p><img src="conv_054.jpg" alt="Mapas de activacion de model.16.m.0.cv3.conv"></p>
+</section>
+<section><h3>55. model.16.m.0.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_055.jpg" alt="Mapas de activacion de model.16.m.0.m.0.cv1.conv"></p>
+</section>
+<section><h3>56. model.16.m.0.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_056.jpg" alt="Mapas de activacion de model.16.m.0.m.0.cv2.conv"></p>
+</section>
+<section><h3>57. model.16.m.0.m.1.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_057.jpg" alt="Mapas de activacion de model.16.m.0.m.1.cv1.conv"></p>
+</section>
+<section><h3>58. model.16.m.0.m.1.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_058.jpg" alt="Mapas de activacion de model.16.m.0.m.1.cv2.conv"></p>
+</section>
+<section><h3>59. model.17.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 64 a 64 | Pesos: 36,864</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 64, 32, 32)</small>
+<p><img src="conv_059.jpg" alt="Mapas de activacion de model.17.conv"></p>
+</section>
+<section><h3>60. model.19.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 192 a 128 | Pesos: 24,576</p>
+<small>Entrada: (1, 192, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_060.jpg" alt="Mapas de activacion de model.19.cv1.conv"></p>
+</section>
+<section><h3>61. model.19.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 192 a 128 | Pesos: 24,576</p>
+<small>Entrada: (1, 192, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_061.jpg" alt="Mapas de activacion de model.19.cv2.conv"></p>
+</section>
+<section><h3>62. model.19.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_062.jpg" alt="Mapas de activacion de model.19.m.0.cv1.conv"></p>
+</section>
+<section><h3>63. model.19.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 32 | Pesos: 2,048</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_063.jpg" alt="Mapas de activacion de model.19.m.0.cv2.conv"></p>
+</section>
+<section><h3>64. model.19.m.0.cv3.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 4,096</p>
+<small>Entrada: (1, 64, 32, 32) | Salida: (1, 64, 32, 32)</small>
+<p><img src="conv_064.jpg" alt="Mapas de activacion de model.19.m.0.cv3.conv"></p>
+</section>
+<section><h3>65. model.19.m.0.m.0.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_065.jpg" alt="Mapas de activacion de model.19.m.0.m.0.cv1.conv"></p>
+</section>
+<section><h3>66. model.19.m.0.m.0.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_066.jpg" alt="Mapas de activacion de model.19.m.0.m.0.cv2.conv"></p>
+</section>
+<section><h3>67. model.19.m.0.m.1.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_067.jpg" alt="Mapas de activacion de model.19.m.0.m.1.cv1.conv"></p>
+</section>
+<section><h3>68. model.19.m.0.m.1.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 32 a 32 | Pesos: 9,216</p>
+<small>Entrada: (1, 32, 32, 32) | Salida: (1, 32, 32, 32)</small>
+<p><img src="conv_068.jpg" alt="Mapas de activacion de model.19.m.0.m.1.cv2.conv"></p>
+</section>
+<section><h3>69. model.20.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (2, 2) | Canales: 128 a 128 | Pesos: 147,456</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_069.jpg" alt="Mapas de activacion de model.20.conv"></p>
+</section>
+<section><h3>70. model.22.cv1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 384 a 256 | Pesos: 98,304</p>
+<small>Entrada: (1, 384, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_070.jpg" alt="Mapas de activacion de model.22.cv1.conv"></p>
+</section>
+<section><h3>71. model.22.cv2.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 384 a 256 | Pesos: 98,304</p>
+<small>Entrada: (1, 384, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_071.jpg" alt="Mapas de activacion de model.22.cv2.conv"></p>
+</section>
+<section><h3>72. model.22.m.0.0.cv1.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 64 | Pesos: 73,728</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 64, 16, 16)</small>
+<p><img src="conv_072.jpg" alt="Mapas de activacion de model.22.m.0.0.cv1.conv"></p>
+</section>
+<section><h3>73. model.22.m.0.0.cv2.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 128 | Pesos: 73,728</p>
+<small>Entrada: (1, 64, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_073.jpg" alt="Mapas de activacion de model.22.m.0.0.cv2.conv"></p>
+</section>
+<section><h3>74. model.22.m.0.1.attn.qkv.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 256 | Pesos: 32,768</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_074.jpg" alt="Mapas de activacion de model.22.m.0.1.attn.qkv.conv"></p>
+</section>
+<section><h3>75. model.22.m.0.1.attn.proj.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 16,384</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_075.jpg" alt="Mapas de activacion de model.22.m.0.1.attn.proj.conv"></p>
+</section>
+<section><h3>76. model.22.m.0.1.attn.pe.conv (neck)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 1,152</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_076.jpg" alt="Mapas de activacion de model.22.m.0.1.attn.pe.conv"></p>
+</section>
+<section><h3>77. model.22.m.0.1.ffn.0.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 256 | Pesos: 32,768</p>
+<small>Entrada: (1, 128, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_077.jpg" alt="Mapas de activacion de model.22.m.0.1.ffn.0.conv"></p>
+</section>
+<section><h3>78. model.22.m.0.1.ffn.1.conv (neck)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 128 | Pesos: 32,768</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 128, 16, 16)</small>
+<p><img src="conv_078.jpg" alt="Mapas de activacion de model.22.m.0.1.ffn.1.conv"></p>
+</section>
+<section><h3>79. model.23.cv2.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 16 | Pesos: 9,216</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_079.jpg" alt="Mapas de activacion de model.23.cv2.0.0.conv"></p>
+</section>
+<section><h3>80. model.23.cv2.0.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_080.jpg" alt="Mapas de activacion de model.23.cv2.0.1.conv"></p>
+</section>
+<section><h3>81. model.23.cv2.0.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 4, 64, 64)</small>
+<p><img src="conv_081.jpg" alt="Mapas de activacion de model.23.cv2.0.2"></p>
+</section>
+<section><h3>82. model.23.cv2.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 16 | Pesos: 18,432</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 16, 32, 32)</small>
+<p><img src="conv_082.jpg" alt="Mapas de activacion de model.23.cv2.1.0.conv"></p>
+</section>
+<section><h3>83. model.23.cv2.1.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 32, 32) | Salida: (1, 16, 32, 32)</small>
+<p><img src="conv_083.jpg" alt="Mapas de activacion de model.23.cv2.1.1.conv"></p>
+</section>
+<section><h3>84. model.23.cv2.1.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 32, 32) | Salida: (1, 4, 32, 32)</small>
+<p><img src="conv_084.jpg" alt="Mapas de activacion de model.23.cv2.1.2"></p>
+</section>
+<section><h3>85. model.23.cv2.2.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 256 a 16 | Pesos: 36,864</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 16, 16, 16)</small>
+<p><img src="conv_085.jpg" alt="Mapas de activacion de model.23.cv2.2.0.conv"></p>
+</section>
+<section><h3>86. model.23.cv2.2.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 16, 16) | Salida: (1, 16, 16, 16)</small>
+<p><img src="conv_086.jpg" alt="Mapas de activacion de model.23.cv2.2.1.conv"></p>
+</section>
+<section><h3>87. model.23.cv2.2.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 16, 16) | Salida: (1, 4, 16, 16)</small>
+<p><img src="conv_087.jpg" alt="Mapas de activacion de model.23.cv2.2.2"></p>
+</section>
+<section><h3>88. model.23.cv3.0.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 576</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_088.jpg" alt="Mapas de activacion de model.23.cv3.0.0.0.conv"></p>
+</section>
+<section><h3>89. model.23.cv3.0.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 80 | Pesos: 5,120</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_089.jpg" alt="Mapas de activacion de model.23.cv3.0.0.1.conv"></p>
+</section>
+<section><h3>90. model.23.cv3.0.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_090.jpg" alt="Mapas de activacion de model.23.cv3.0.1.0.conv"></p>
+</section>
+<section><h3>91. model.23.cv3.0.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_091.jpg" alt="Mapas de activacion de model.23.cv3.0.1.1.conv"></p>
+</section>
+<section><h3>92. model.23.cv3.0.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 7, 64, 64)</small>
+<p><img src="conv_092.jpg" alt="Mapas de activacion de model.23.cv3.0.2"></p>
+</section>
+<section><h3>93. model.23.cv3.1.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 1,152</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_093.jpg" alt="Mapas de activacion de model.23.cv3.1.0.0.conv"></p>
+</section>
+<section><h3>94. model.23.cv3.1.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 80 | Pesos: 10,240</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_094.jpg" alt="Mapas de activacion de model.23.cv3.1.0.1.conv"></p>
+</section>
+<section><h3>95. model.23.cv3.1.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_095.jpg" alt="Mapas de activacion de model.23.cv3.1.1.0.conv"></p>
+</section>
+<section><h3>96. model.23.cv3.1.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_096.jpg" alt="Mapas de activacion de model.23.cv3.1.1.1.conv"></p>
+</section>
+<section><h3>97. model.23.cv3.1.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 7, 32, 32)</small>
+<p><img src="conv_097.jpg" alt="Mapas de activacion de model.23.cv3.1.2"></p>
+</section>
+<section><h3>98. model.23.cv3.2.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 256 a 256 | Pesos: 2,304</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_098.jpg" alt="Mapas de activacion de model.23.cv3.2.0.0.conv"></p>
+</section>
+<section><h3>99. model.23.cv3.2.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 80 | Pesos: 20,480</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_099.jpg" alt="Mapas de activacion de model.23.cv3.2.0.1.conv"></p>
+</section>
+<section><h3>100. model.23.cv3.2.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_100.jpg" alt="Mapas de activacion de model.23.cv3.2.1.0.conv"></p>
+</section>
+<section><h3>101. model.23.cv3.2.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_101.jpg" alt="Mapas de activacion de model.23.cv3.2.1.1.conv"></p>
+</section>
+<section><h3>102. model.23.cv3.2.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 7, 16, 16)</small>
+<p><img src="conv_102.jpg" alt="Mapas de activacion de model.23.cv3.2.2"></p>
+</section>
+<section><h3>103. model.23.one2one_cv2.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 16 | Pesos: 9,216</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_103.jpg" alt="Mapas de activacion de model.23.one2one_cv2.0.0.conv"></p>
+</section>
+<section><h3>104. model.23.one2one_cv2.0.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 16, 64, 64)</small>
+<p><img src="conv_104.jpg" alt="Mapas de activacion de model.23.one2one_cv2.0.1.conv"></p>
+</section>
+<section><h3>105. model.23.one2one_cv2.0.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 64, 64) | Salida: (1, 4, 64, 64)</small>
+<p><img src="conv_105.jpg" alt="Mapas de activacion de model.23.one2one_cv2.0.2"></p>
+</section>
+<section><h3>106. model.23.one2one_cv2.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 16 | Pesos: 18,432</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 16, 32, 32)</small>
+<p><img src="conv_106.jpg" alt="Mapas de activacion de model.23.one2one_cv2.1.0.conv"></p>
+</section>
+<section><h3>107. model.23.one2one_cv2.1.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 32, 32) | Salida: (1, 16, 32, 32)</small>
+<p><img src="conv_107.jpg" alt="Mapas de activacion de model.23.one2one_cv2.1.1.conv"></p>
+</section>
+<section><h3>108. model.23.one2one_cv2.1.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 32, 32) | Salida: (1, 4, 32, 32)</small>
+<p><img src="conv_108.jpg" alt="Mapas de activacion de model.23.one2one_cv2.1.2"></p>
+</section>
+<section><h3>109. model.23.one2one_cv2.2.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 256 a 16 | Pesos: 36,864</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 16, 16, 16)</small>
+<p><img src="conv_109.jpg" alt="Mapas de activacion de model.23.one2one_cv2.2.0.conv"></p>
+</section>
+<section><h3>110. model.23.one2one_cv2.2.1.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 16 a 16 | Pesos: 2,304</p>
+<small>Entrada: (1, 16, 16, 16) | Salida: (1, 16, 16, 16)</small>
+<p><img src="conv_110.jpg" alt="Mapas de activacion de model.23.one2one_cv2.2.1.conv"></p>
+</section>
+<section><h3>111. model.23.one2one_cv2.2.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 16 a 4 | Pesos: 68</p>
+<small>Entrada: (1, 16, 16, 16) | Salida: (1, 4, 16, 16)</small>
+<p><img src="conv_111.jpg" alt="Mapas de activacion de model.23.one2one_cv2.2.2"></p>
+</section>
+<section><h3>112. model.23.one2one_cv3.0.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 64 a 64 | Pesos: 576</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 64, 64, 64)</small>
+<p><img src="conv_112.jpg" alt="Mapas de activacion de model.23.one2one_cv3.0.0.0.conv"></p>
+</section>
+<section><h3>113. model.23.one2one_cv3.0.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 64 a 80 | Pesos: 5,120</p>
+<small>Entrada: (1, 64, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_113.jpg" alt="Mapas de activacion de model.23.one2one_cv3.0.0.1.conv"></p>
+</section>
+<section><h3>114. model.23.one2one_cv3.0.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_114.jpg" alt="Mapas de activacion de model.23.one2one_cv3.0.1.0.conv"></p>
+</section>
+<section><h3>115. model.23.one2one_cv3.0.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 80, 64, 64)</small>
+<p><img src="conv_115.jpg" alt="Mapas de activacion de model.23.one2one_cv3.0.1.1.conv"></p>
+</section>
+<section><h3>116. model.23.one2one_cv3.0.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 64, 64) | Salida: (1, 7, 64, 64)</small>
+<p><img src="conv_116.jpg" alt="Mapas de activacion de model.23.one2one_cv3.0.2"></p>
+</section>
+<section><h3>117. model.23.one2one_cv3.1.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 128 a 128 | Pesos: 1,152</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 128, 32, 32)</small>
+<p><img src="conv_117.jpg" alt="Mapas de activacion de model.23.one2one_cv3.1.0.0.conv"></p>
+</section>
+<section><h3>118. model.23.one2one_cv3.1.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 128 a 80 | Pesos: 10,240</p>
+<small>Entrada: (1, 128, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_118.jpg" alt="Mapas de activacion de model.23.one2one_cv3.1.0.1.conv"></p>
+</section>
+<section><h3>119. model.23.one2one_cv3.1.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_119.jpg" alt="Mapas de activacion de model.23.one2one_cv3.1.1.0.conv"></p>
+</section>
+<section><h3>120. model.23.one2one_cv3.1.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 80, 32, 32)</small>
+<p><img src="conv_120.jpg" alt="Mapas de activacion de model.23.one2one_cv3.1.1.1.conv"></p>
+</section>
+<section><h3>121. model.23.one2one_cv3.1.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 32, 32) | Salida: (1, 7, 32, 32)</small>
+<p><img src="conv_121.jpg" alt="Mapas de activacion de model.23.one2one_cv3.1.2"></p>
+</section>
+<section><h3>122. model.23.one2one_cv3.2.0.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 256 a 256 | Pesos: 2,304</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 256, 16, 16)</small>
+<p><img src="conv_122.jpg" alt="Mapas de activacion de model.23.one2one_cv3.2.0.0.conv"></p>
+</section>
+<section><h3>123. model.23.one2one_cv3.2.0.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 256 a 80 | Pesos: 20,480</p>
+<small>Entrada: (1, 256, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_123.jpg" alt="Mapas de activacion de model.23.one2one_cv3.2.0.1.conv"></p>
+</section>
+<section><h3>124. model.23.one2one_cv3.2.1.0.conv (deteccion)</h3>
+<p>Filtro: (3, 3) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 720</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_124.jpg" alt="Mapas de activacion de model.23.one2one_cv3.2.1.0.conv"></p>
+</section>
+<section><h3>125. model.23.one2one_cv3.2.1.1.conv (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 80 | Pesos: 6,400</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 80, 16, 16)</small>
+<p><img src="conv_125.jpg" alt="Mapas de activacion de model.23.one2one_cv3.2.1.1.conv"></p>
+</section>
+<section><h3>126. model.23.one2one_cv3.2.2 (deteccion)</h3>
+<p>Filtro: (1, 1) | Paso: (1, 1) | Canales: 80 a 7 | Pesos: 567</p>
+<small>Entrada: (1, 80, 16, 16) | Salida: (1, 7, 16, 16)</small>
+<p><img src="conv_126.jpg" alt="Mapas de activacion de model.23.one2one_cv3.2.2"></p>
+</section>
+</html>

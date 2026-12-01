@@ -1,6 +1,6 @@
 {
-  "version": "64fed0fc2ac8076c21fb32e42930c7cc6d9ec00902edba2895aa753f76a3b0fd",
-  "pesos": "resultados/notas/weights/best.pt",
-  "origen": "yolo26n.pt",
-  "epocas_maximas": 50
+  "version": "bdbb3d8bd3903c8a9ad10f557a9bf5c2253627be8f9db5dd0a9d3899bb891cd7",
+  "pesos": "resultados/notas-3/weights/best.pt",
+  "origen": "C:\\Users\\minec\\Downloads\\IA_cazador_genetico_equipo_deep\\Musica_IA\\resultados\\notas-2\\weights\\best.pt",
+  "epocas_maximas": 20
 }
