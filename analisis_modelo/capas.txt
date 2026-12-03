@@ -1,0 +1,454 @@
+model | Sequential | parametros: 0 | entrada: - | salida: - 
+model.0 | Conv | parametros: 0 | entrada: (1, 3, 512, 512) | salida: (1, 16, 256, 256) 
+  model.0.conv | Conv2d | parametros: 432 | entrada: (1, 3, 512, 512) | salida: (1, 16, 256, 256) filtro=(3, 3), paso=(2, 2), canales=3->16
+  model.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 256, 256) | salida: (1, 16, 256, 256) canales=16
+  model.0.act | SiLU | parametros: 0 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) 
+model.1 | Conv | parametros: 0 | entrada: (1, 16, 256, 256) | salida: (1, 32, 128, 128) 
+  model.1.conv | Conv2d | parametros: 4608 | entrada: (1, 16, 256, 256) | salida: (1, 32, 128, 128) filtro=(3, 3), paso=(2, 2), canales=16->32
+  model.1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 128, 128) | salida: (1, 32, 128, 128) canales=32
+model.2 | C3k2 | parametros: 0 | entrada: (1, 32, 128, 128) | salida: (1, 64, 128, 128) 
+  model.2.cv1 | Conv | parametros: 0 | entrada: (1, 32, 128, 128) | salida: (1, 32, 128, 128) 
+    model.2.cv1.conv | Conv2d | parametros: 1024 | entrada: (1, 32, 128, 128) | salida: (1, 32, 128, 128) filtro=(1, 1), paso=(1, 1), canales=32->32
+    model.2.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 128, 128) | salida: (1, 32, 128, 128) canales=32
+  model.2.cv2 | Conv | parametros: 0 | entrada: (1, 48, 128, 128) | salida: (1, 64, 128, 128) 
+    model.2.cv2.conv | Conv2d | parametros: 3072 | entrada: (1, 48, 128, 128) | salida: (1, 64, 128, 128) filtro=(1, 1), paso=(1, 1), canales=48->64
+    model.2.cv2.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 128, 128) | salida: (1, 64, 128, 128) canales=64
+  model.2.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.2.m.0 | Bottleneck | parametros: 0 | entrada: (1, 16, 128, 128) | salida: (1, 16, 128, 128) 
+      model.2.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 16, 128, 128) | salida: (1, 8, 128, 128) 
+        model.2.m.0.cv1.conv | Conv2d | parametros: 1152 | entrada: (1, 16, 128, 128) | salida: (1, 8, 128, 128) filtro=(3, 3), paso=(1, 1), canales=16->8
+        model.2.m.0.cv1.bn | BatchNorm2d | parametros: 16 | entrada: (1, 8, 128, 128) | salida: (1, 8, 128, 128) canales=8
+      model.2.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 8, 128, 128) | salida: (1, 16, 128, 128) 
+        model.2.m.0.cv2.conv | Conv2d | parametros: 1152 | entrada: (1, 8, 128, 128) | salida: (1, 16, 128, 128) filtro=(3, 3), paso=(1, 1), canales=8->16
+        model.2.m.0.cv2.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 128, 128) | salida: (1, 16, 128, 128) canales=16
+model.3 | Conv | parametros: 0 | entrada: (1, 64, 128, 128) | salida: (1, 64, 64, 64) 
+  model.3.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 128, 128) | salida: (1, 64, 64, 64) filtro=(3, 3), paso=(2, 2), canales=64->64
+  model.3.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+model.4 | C3k2 | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 128, 64, 64) 
+  model.4.cv1 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) 
+    model.4.cv1.conv | Conv2d | parametros: 4096 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) filtro=(1, 1), paso=(1, 1), canales=64->64
+    model.4.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+  model.4.cv2 | Conv | parametros: 0 | entrada: (1, 96, 64, 64) | salida: (1, 128, 64, 64) 
+    model.4.cv2.conv | Conv2d | parametros: 12288 | entrada: (1, 96, 64, 64) | salida: (1, 128, 64, 64) filtro=(1, 1), paso=(1, 1), canales=96->128
+    model.4.cv2.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 64, 64) | salida: (1, 128, 64, 64) canales=128
+  model.4.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.4.m.0 | Bottleneck | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) 
+      model.4.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) 
+        model.4.m.0.cv1.conv | Conv2d | parametros: 4608 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=32->16
+        model.4.m.0.cv1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.4.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 32, 64, 64) 
+        model.4.m.0.cv2.conv | Conv2d | parametros: 4608 | entrada: (1, 16, 64, 64) | salida: (1, 32, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->32
+        model.4.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) canales=32
+model.5 | Conv | parametros: 0 | entrada: (1, 128, 64, 64) | salida: (1, 128, 32, 32) 
+  model.5.conv | Conv2d | parametros: 147456 | entrada: (1, 128, 64, 64) | salida: (1, 128, 32, 32) filtro=(3, 3), paso=(2, 2), canales=128->128
+  model.5.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+model.6 | C3k2 | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) 
+  model.6.cv1 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) 
+    model.6.cv1.conv | Conv2d | parametros: 16384 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=128->128
+    model.6.cv1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.6.cv2 | Conv | parametros: 0 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) 
+    model.6.cv2.conv | Conv2d | parametros: 24576 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=192->128
+    model.6.cv2.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.6.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.6.m.0 | C3k | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+      model.6.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.6.m.0.cv1.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.6.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.6.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.6.m.0.cv2.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.6.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.6.m.0.cv3 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+        model.6.m.0.cv3.conv | Conv2d | parametros: 4096 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->64
+        model.6.m.0.cv3.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) canales=64
+      model.6.m.0.m | Sequential | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+        model.6.m.0.m.0 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.6.m.0.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.6.m.0.m.0.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.6.m.0.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.6.m.0.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.6.m.0.m.0.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.6.m.0.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+        model.6.m.0.m.1 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.6.m.0.m.1.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.6.m.0.m.1.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.6.m.0.m.1.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.6.m.0.m.1.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.6.m.0.m.1.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.6.m.0.m.1.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+model.7 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 256, 16, 16) 
+  model.7.conv | Conv2d | parametros: 294912 | entrada: (1, 128, 32, 32) | salida: (1, 256, 16, 16) filtro=(3, 3), paso=(2, 2), canales=128->256
+  model.7.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+model.8 | C3k2 | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+  model.8.cv1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+    model.8.cv1.conv | Conv2d | parametros: 65536 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->256
+    model.8.cv1.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.8.cv2 | Conv | parametros: 0 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) 
+    model.8.cv2.conv | Conv2d | parametros: 98304 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=384->256
+    model.8.cv2.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.8.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.8.m.0 | C3k | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+      model.8.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) 
+        model.8.m.0.cv1.conv | Conv2d | parametros: 8192 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->64
+        model.8.m.0.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+      model.8.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) 
+        model.8.m.0.cv2.conv | Conv2d | parametros: 8192 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->64
+        model.8.m.0.cv2.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+      model.8.m.0.cv3 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.8.m.0.cv3.conv | Conv2d | parametros: 16384 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->128
+        model.8.m.0.cv3.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+      model.8.m.0.m | Sequential | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+        model.8.m.0.m.0 | Bottleneck | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+          model.8.m.0.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+            model.8.m.0.m.0.cv1.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) filtro=(3, 3), paso=(1, 1), canales=64->64
+            model.8.m.0.m.0.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+          model.8.m.0.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+            model.8.m.0.m.0.cv2.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) filtro=(3, 3), paso=(1, 1), canales=64->64
+            model.8.m.0.m.0.cv2.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+        model.8.m.0.m.1 | Bottleneck | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+          model.8.m.0.m.1.cv1 | Conv | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+            model.8.m.0.m.1.cv1.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) filtro=(3, 3), paso=(1, 1), canales=64->64
+            model.8.m.0.m.1.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+          model.8.m.0.m.1.cv2 | Conv | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) 
+            model.8.m.0.m.1.cv2.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) filtro=(3, 3), paso=(1, 1), canales=64->64
+            model.8.m.0.m.1.cv2.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+model.9 | SPPF | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+  model.9.cv1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) 
+    model.9.cv1.conv | Conv2d | parametros: 32768 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->128
+    model.9.cv1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+    model.9.cv1.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+  model.9.cv2 | Conv | parametros: 0 | entrada: (1, 512, 16, 16) | salida: (1, 256, 16, 16) 
+    model.9.cv2.conv | Conv2d | parametros: 131072 | entrada: (1, 512, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=512->256
+    model.9.cv2.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.9.m | MaxPool2d | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=5
+model.10 | C2PSA | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+  model.10.cv1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+    model.10.cv1.conv | Conv2d | parametros: 65536 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->256
+    model.10.cv1.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.10.cv2 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+    model.10.cv2.conv | Conv2d | parametros: 65536 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->256
+    model.10.cv2.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.10.m | Sequential | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+    model.10.m.0 | PSABlock | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+      model.10.m.0.attn | Attention | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.10.m.0.attn.qkv | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) 
+          model.10.m.0.attn.qkv.conv | Conv2d | parametros: 32768 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->256
+          model.10.m.0.attn.qkv.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+          model.10.m.0.attn.qkv.act | Identity | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+        model.10.m.0.attn.proj | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+          model.10.m.0.attn.proj.conv | Conv2d | parametros: 16384 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->128
+          model.10.m.0.attn.proj.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+          model.10.m.0.attn.proj.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.10.m.0.attn.pe | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+          model.10.m.0.attn.pe.conv | Conv2d | parametros: 1152 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=(3, 3), paso=(1, 1), canales=128->128
+          model.10.m.0.attn.pe.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+          model.10.m.0.attn.pe.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+      model.10.m.0.ffn | Sequential | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.10.m.0.ffn.0 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) 
+          model.10.m.0.ffn.0.conv | Conv2d | parametros: 32768 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->256
+          model.10.m.0.ffn.0.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+        model.10.m.0.ffn.1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) 
+          model.10.m.0.ffn.1.conv | Conv2d | parametros: 32768 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->128
+          model.10.m.0.ffn.1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+          model.10.m.0.ffn.1.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+model.11 | Upsample | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 32, 32) 
+model.12 | Concat | parametros: 0 | entrada: (1, 256, 32, 32) / (1, 128, 32, 32) | salida: (1, 384, 32, 32) 
+model.13 | C3k2 | parametros: 0 | entrada: (1, 384, 32, 32) | salida: (1, 128, 32, 32) 
+  model.13.cv1 | Conv | parametros: 0 | entrada: (1, 384, 32, 32) | salida: (1, 128, 32, 32) 
+    model.13.cv1.conv | Conv2d | parametros: 49152 | entrada: (1, 384, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=384->128
+    model.13.cv1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.13.cv2 | Conv | parametros: 0 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) 
+    model.13.cv2.conv | Conv2d | parametros: 24576 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=192->128
+    model.13.cv2.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.13.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.13.m.0 | C3k | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+      model.13.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.13.m.0.cv1.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.13.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.13.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.13.m.0.cv2.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.13.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.13.m.0.cv3 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+        model.13.m.0.cv3.conv | Conv2d | parametros: 4096 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->64
+        model.13.m.0.cv3.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) canales=64
+      model.13.m.0.m | Sequential | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+        model.13.m.0.m.0 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.13.m.0.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.13.m.0.m.0.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.13.m.0.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.13.m.0.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.13.m.0.m.0.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.13.m.0.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+        model.13.m.0.m.1 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.13.m.0.m.1.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.13.m.0.m.1.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.13.m.0.m.1.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.13.m.0.m.1.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.13.m.0.m.1.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.13.m.0.m.1.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+model.14 | Upsample | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 64, 64) 
+model.15 | Concat | parametros: 0 | entrada: (1, 128, 64, 64) / (1, 128, 64, 64) | salida: (1, 256, 64, 64) 
+model.16 | C3k2 | parametros: 0 | entrada: (1, 256, 64, 64) | salida: (1, 64, 64, 64) 
+  model.16.cv1 | Conv | parametros: 0 | entrada: (1, 256, 64, 64) | salida: (1, 64, 64, 64) 
+    model.16.cv1.conv | Conv2d | parametros: 16384 | entrada: (1, 256, 64, 64) | salida: (1, 64, 64, 64) filtro=(1, 1), paso=(1, 1), canales=256->64
+    model.16.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+  model.16.cv2 | Conv | parametros: 0 | entrada: (1, 96, 64, 64) | salida: (1, 64, 64, 64) 
+    model.16.cv2.conv | Conv2d | parametros: 6144 | entrada: (1, 96, 64, 64) | salida: (1, 64, 64, 64) filtro=(1, 1), paso=(1, 1), canales=96->64
+    model.16.cv2.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+  model.16.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.16.m.0 | C3k | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) 
+      model.16.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) 
+        model.16.m.0.cv1.conv | Conv2d | parametros: 512 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) filtro=(1, 1), paso=(1, 1), canales=32->16
+        model.16.m.0.cv1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.16.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) 
+        model.16.m.0.cv2.conv | Conv2d | parametros: 512 | entrada: (1, 32, 64, 64) | salida: (1, 16, 64, 64) filtro=(1, 1), paso=(1, 1), canales=32->16
+        model.16.m.0.cv2.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.16.m.0.cv3 | Conv | parametros: 0 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) 
+        model.16.m.0.cv3.conv | Conv2d | parametros: 1024 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) filtro=(1, 1), paso=(1, 1), canales=32->32
+        model.16.m.0.cv3.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 64, 64) | salida: (1, 32, 64, 64) canales=32
+      model.16.m.0.m | Sequential | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+        model.16.m.0.m.0 | Bottleneck | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+          model.16.m.0.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+            model.16.m.0.m.0.cv1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+            model.16.m.0.m.0.cv1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+          model.16.m.0.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+            model.16.m.0.m.0.cv2.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+            model.16.m.0.m.0.cv2.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+        model.16.m.0.m.1 | Bottleneck | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+          model.16.m.0.m.1.cv1 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+            model.16.m.0.m.1.cv1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+            model.16.m.0.m.1.cv1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+          model.16.m.0.m.1.cv2 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+            model.16.m.0.m.1.cv2.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+            model.16.m.0.m.1.cv2.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+model.17 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 64, 32, 32) 
+  model.17.conv | Conv2d | parametros: 36864 | entrada: (1, 64, 64, 64) | salida: (1, 64, 32, 32) filtro=(3, 3), paso=(2, 2), canales=64->64
+  model.17.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) canales=64
+model.18 | Concat | parametros: 0 | entrada: (1, 64, 32, 32) / (1, 128, 32, 32) | salida: (1, 192, 32, 32) 
+model.19 | C3k2 | parametros: 0 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) 
+  model.19.cv1 | Conv | parametros: 0 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) 
+    model.19.cv1.conv | Conv2d | parametros: 24576 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=192->128
+    model.19.cv1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.19.cv2 | Conv | parametros: 0 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) 
+    model.19.cv2.conv | Conv2d | parametros: 24576 | entrada: (1, 192, 32, 32) | salida: (1, 128, 32, 32) filtro=(1, 1), paso=(1, 1), canales=192->128
+    model.19.cv2.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+  model.19.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.19.m.0 | C3k | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+      model.19.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.19.m.0.cv1.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.19.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.19.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) 
+        model.19.m.0.cv2.conv | Conv2d | parametros: 2048 | entrada: (1, 64, 32, 32) | salida: (1, 32, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->32
+        model.19.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+      model.19.m.0.cv3 | Conv | parametros: 0 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) 
+        model.19.m.0.cv3.conv | Conv2d | parametros: 4096 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) filtro=(1, 1), paso=(1, 1), canales=64->64
+        model.19.m.0.cv3.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 32, 32) | salida: (1, 64, 32, 32) canales=64
+      model.19.m.0.m | Sequential | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+        model.19.m.0.m.0 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.19.m.0.m.0.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.19.m.0.m.0.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.19.m.0.m.0.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.19.m.0.m.0.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.19.m.0.m.0.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.19.m.0.m.0.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+        model.19.m.0.m.1 | Bottleneck | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+          model.19.m.0.m.1.cv1 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.19.m.0.m.1.cv1.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.19.m.0.m.1.cv1.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+          model.19.m.0.m.1.cv2 | Conv | parametros: 0 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) 
+            model.19.m.0.m.1.cv2.conv | Conv2d | parametros: 9216 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) filtro=(3, 3), paso=(1, 1), canales=32->32
+            model.19.m.0.m.1.cv2.bn | BatchNorm2d | parametros: 64 | entrada: (1, 32, 32, 32) | salida: (1, 32, 32, 32) canales=32
+model.20 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 16, 16) 
+  model.20.conv | Conv2d | parametros: 147456 | entrada: (1, 128, 32, 32) | salida: (1, 128, 16, 16) filtro=(3, 3), paso=(2, 2), canales=128->128
+  model.20.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+model.21 | Concat | parametros: 0 | entrada: (1, 128, 16, 16) / (1, 256, 16, 16) | salida: (1, 384, 16, 16) 
+model.22 | C3k2 | parametros: 0 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) 
+  model.22.cv1 | Conv | parametros: 0 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) 
+    model.22.cv1.conv | Conv2d | parametros: 98304 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=384->256
+    model.22.cv1.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.22.cv2 | Conv | parametros: 0 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) 
+    model.22.cv2.conv | Conv2d | parametros: 98304 | entrada: (1, 384, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=384->256
+    model.22.cv2.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+  model.22.m | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.22.m.0 | Sequential | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+      model.22.m.0.0 | Bottleneck | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.22.m.0.0.cv1 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) 
+          model.22.m.0.0.cv1.conv | Conv2d | parametros: 73728 | entrada: (1, 128, 16, 16) | salida: (1, 64, 16, 16) filtro=(3, 3), paso=(1, 1), canales=128->64
+          model.22.m.0.0.cv1.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 16, 16) | salida: (1, 64, 16, 16) canales=64
+        model.22.m.0.0.cv2 | Conv | parametros: 0 | entrada: (1, 64, 16, 16) | salida: (1, 128, 16, 16) 
+          model.22.m.0.0.cv2.conv | Conv2d | parametros: 73728 | entrada: (1, 64, 16, 16) | salida: (1, 128, 16, 16) filtro=(3, 3), paso=(1, 1), canales=64->128
+          model.22.m.0.0.cv2.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+      model.22.m.0.1 | PSABlock | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.22.m.0.1.attn | Attention | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+          model.22.m.0.1.attn.qkv | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) 
+            model.22.m.0.1.attn.qkv.conv | Conv2d | parametros: 32768 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->256
+            model.22.m.0.1.attn.qkv.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+            model.22.m.0.1.attn.qkv.act | Identity | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+          model.22.m.0.1.attn.proj | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+            model.22.m.0.1.attn.proj.conv | Conv2d | parametros: 16384 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->128
+            model.22.m.0.1.attn.proj.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+            model.22.m.0.1.attn.proj.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+          model.22.m.0.1.attn.pe | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+            model.22.m.0.1.attn.pe.conv | Conv2d | parametros: 1152 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) filtro=(3, 3), paso=(1, 1), canales=128->128
+            model.22.m.0.1.attn.pe.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+            model.22.m.0.1.attn.pe.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+        model.22.m.0.1.ffn | Sequential | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+          model.22.m.0.1.ffn.0 | Conv | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) 
+            model.22.m.0.1.ffn.0.conv | Conv2d | parametros: 32768 | entrada: (1, 128, 16, 16) | salida: (1, 256, 16, 16) filtro=(1, 1), paso=(1, 1), canales=128->256
+            model.22.m.0.1.ffn.0.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+          model.22.m.0.1.ffn.1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) 
+            model.22.m.0.1.ffn.1.conv | Conv2d | parametros: 32768 | entrada: (1, 256, 16, 16) | salida: (1, 128, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->128
+            model.22.m.0.1.ffn.1.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) canales=128
+            model.22.m.0.1.ffn.1.act | Identity | parametros: 0 | entrada: (1, 128, 16, 16) | salida: (1, 128, 16, 16) 
+model.23 | Detect | parametros: 0 | entrada: (1, 64, 64, 64) / (1, 128, 32, 32) / (1, 256, 16, 16) | salida: (1, 11, 5376) / (1, 4, 5376) / (1, 7, 5376) / (1, 64, 64, 64) / (1, 128, 32, 32) / (1, 256, 16, 16) / (1, 4, 5376) / (1, 7, 5376) / (1, 64, 64, 64) / (1, 128, 32, 32) / (1, 256, 16, 16) 
+  model.23.cv2 | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.23.cv2.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 4, 64, 64) 
+      model.23.cv2.0.0 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 16, 64, 64) 
+        model.23.cv2.0.0.conv | Conv2d | parametros: 9216 | entrada: (1, 64, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=64->16
+        model.23.cv2.0.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.23.cv2.0.1 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+        model.23.cv2.0.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.cv2.0.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.23.cv2.0.2 | Conv2d | parametros: 68 | entrada: (1, 16, 64, 64) | salida: (1, 4, 64, 64) filtro=(1, 1), paso=(1, 1), canales=16->4
+    model.23.cv2.1 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 4, 32, 32) 
+      model.23.cv2.1.0 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 16, 32, 32) 
+        model.23.cv2.1.0.conv | Conv2d | parametros: 18432 | entrada: (1, 128, 32, 32) | salida: (1, 16, 32, 32) filtro=(3, 3), paso=(1, 1), canales=128->16
+        model.23.cv2.1.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) canales=16
+      model.23.cv2.1.1 | Conv | parametros: 0 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) 
+        model.23.cv2.1.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.cv2.1.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) canales=16
+      model.23.cv2.1.2 | Conv2d | parametros: 68 | entrada: (1, 16, 32, 32) | salida: (1, 4, 32, 32) filtro=(1, 1), paso=(1, 1), canales=16->4
+    model.23.cv2.2 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 4, 16, 16) 
+      model.23.cv2.2.0 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 16, 16, 16) 
+        model.23.cv2.2.0.conv | Conv2d | parametros: 36864 | entrada: (1, 256, 16, 16) | salida: (1, 16, 16, 16) filtro=(3, 3), paso=(1, 1), canales=256->16
+        model.23.cv2.2.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) canales=16
+      model.23.cv2.2.1 | Conv | parametros: 0 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) 
+        model.23.cv2.2.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.cv2.2.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) canales=16
+      model.23.cv2.2.2 | Conv2d | parametros: 68 | entrada: (1, 16, 16, 16) | salida: (1, 4, 16, 16) filtro=(1, 1), paso=(1, 1), canales=16->4
+  model.23.cv3 | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.23.cv3.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 7, 64, 64) 
+      model.23.cv3.0.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) 
+        model.23.cv3.0.0.0 | DWConv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) 
+          model.23.cv3.0.0.0.conv | Conv2d | parametros: 576 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) filtro=(3, 3), paso=(1, 1), canales=64->64
+          model.23.cv3.0.0.0.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+          model.23.cv3.0.0.0.act | SiLU | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.cv3.0.0.1 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.cv3.0.0.1.conv | Conv2d | parametros: 5120 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) filtro=(1, 1), paso=(1, 1), canales=64->80
+          model.23.cv3.0.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+      model.23.cv3.0.1 | Sequential | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+        model.23.cv3.0.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.cv3.0.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.cv3.0.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+        model.23.cv3.0.1.1 | Conv | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.cv3.0.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.cv3.0.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+      model.23.cv3.0.2 | Conv2d | parametros: 567 | entrada: (1, 80, 64, 64) | salida: (1, 7, 64, 64) filtro=(1, 1), paso=(1, 1), canales=80->7
+    model.23.cv3.1 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 7, 32, 32) 
+      model.23.cv3.1.0 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) 
+        model.23.cv3.1.0.0 | DWConv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) 
+          model.23.cv3.1.0.0.conv | Conv2d | parametros: 1152 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) filtro=(3, 3), paso=(1, 1), canales=128->128
+          model.23.cv3.1.0.0.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+        model.23.cv3.1.0.1 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.cv3.1.0.1.conv | Conv2d | parametros: 10240 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) filtro=(1, 1), paso=(1, 1), canales=128->80
+          model.23.cv3.1.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+      model.23.cv3.1.1 | Sequential | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+        model.23.cv3.1.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.cv3.1.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.cv3.1.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+        model.23.cv3.1.1.1 | Conv | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.cv3.1.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.cv3.1.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+      model.23.cv3.1.2 | Conv2d | parametros: 567 | entrada: (1, 80, 32, 32) | salida: (1, 7, 32, 32) filtro=(1, 1), paso=(1, 1), canales=80->7
+    model.23.cv3.2 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 7, 16, 16) 
+      model.23.cv3.2.0 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.cv3.2.0.0 | DWConv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+          model.23.cv3.2.0.0.conv | Conv2d | parametros: 2304 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) filtro=(3, 3), paso=(1, 1), canales=256->256
+          model.23.cv3.2.0.0.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+        model.23.cv3.2.0.1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.cv3.2.0.1.conv | Conv2d | parametros: 20480 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->80
+          model.23.cv3.2.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+      model.23.cv3.2.1 | Sequential | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.cv3.2.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.cv3.2.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.cv3.2.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+        model.23.cv3.2.1.1 | Conv | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.cv3.2.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.cv3.2.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+      model.23.cv3.2.2 | Conv2d | parametros: 567 | entrada: (1, 80, 16, 16) | salida: (1, 7, 16, 16) filtro=(1, 1), paso=(1, 1), canales=80->7
+  model.23.dfl | Identity | parametros: 0 | entrada: (1, 4, 5376) | salida: (1, 4, 5376) 
+  model.23.one2one_cv2 | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.23.one2one_cv2.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 4, 64, 64) 
+      model.23.one2one_cv2.0.0 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 16, 64, 64) 
+        model.23.one2one_cv2.0.0.conv | Conv2d | parametros: 9216 | entrada: (1, 64, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=64->16
+        model.23.one2one_cv2.0.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+        model.23.one2one_cv2.0.0.act | SiLU | parametros: 0 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) 
+      model.23.one2one_cv2.0.1 | Conv | parametros: 0 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) 
+        model.23.one2one_cv2.0.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.one2one_cv2.0.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 64, 64) | salida: (1, 16, 64, 64) canales=16
+      model.23.one2one_cv2.0.2 | Conv2d | parametros: 68 | entrada: (1, 16, 64, 64) | salida: (1, 4, 64, 64) filtro=(1, 1), paso=(1, 1), canales=16->4
+    model.23.one2one_cv2.1 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 4, 32, 32) 
+      model.23.one2one_cv2.1.0 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 16, 32, 32) 
+        model.23.one2one_cv2.1.0.conv | Conv2d | parametros: 18432 | entrada: (1, 128, 32, 32) | salida: (1, 16, 32, 32) filtro=(3, 3), paso=(1, 1), canales=128->16
+        model.23.one2one_cv2.1.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) canales=16
+      model.23.one2one_cv2.1.1 | Conv | parametros: 0 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) 
+        model.23.one2one_cv2.1.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.one2one_cv2.1.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 32, 32) | salida: (1, 16, 32, 32) canales=16
+      model.23.one2one_cv2.1.2 | Conv2d | parametros: 68 | entrada: (1, 16, 32, 32) | salida: (1, 4, 32, 32) filtro=(1, 1), paso=(1, 1), canales=16->4
+    model.23.one2one_cv2.2 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 4, 16, 16) 
+      model.23.one2one_cv2.2.0 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 16, 16, 16) 
+        model.23.one2one_cv2.2.0.conv | Conv2d | parametros: 36864 | entrada: (1, 256, 16, 16) | salida: (1, 16, 16, 16) filtro=(3, 3), paso=(1, 1), canales=256->16
+        model.23.one2one_cv2.2.0.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) canales=16
+      model.23.one2one_cv2.2.1 | Conv | parametros: 0 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) 
+        model.23.one2one_cv2.2.1.conv | Conv2d | parametros: 2304 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) filtro=(3, 3), paso=(1, 1), canales=16->16
+        model.23.one2one_cv2.2.1.bn | BatchNorm2d | parametros: 32 | entrada: (1, 16, 16, 16) | salida: (1, 16, 16, 16) canales=16
+      model.23.one2one_cv2.2.2 | Conv2d | parametros: 68 | entrada: (1, 16, 16, 16) | salida: (1, 4, 16, 16) filtro=(1, 1), paso=(1, 1), canales=16->4
+  model.23.one2one_cv3 | ModuleList | parametros: 0 | entrada: - | salida: - 
+    model.23.one2one_cv3.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 7, 64, 64) 
+      model.23.one2one_cv3.0.0 | Sequential | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) 
+        model.23.one2one_cv3.0.0.0 | DWConv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) 
+          model.23.one2one_cv3.0.0.0.conv | Conv2d | parametros: 576 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) filtro=(3, 3), paso=(1, 1), canales=64->64
+          model.23.one2one_cv3.0.0.0.bn | BatchNorm2d | parametros: 128 | entrada: (1, 64, 64, 64) | salida: (1, 64, 64, 64) canales=64
+          model.23.one2one_cv3.0.0.0.act | SiLU | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.one2one_cv3.0.0.1 | Conv | parametros: 0 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.one2one_cv3.0.0.1.conv | Conv2d | parametros: 5120 | entrada: (1, 64, 64, 64) | salida: (1, 80, 64, 64) filtro=(1, 1), paso=(1, 1), canales=64->80
+          model.23.one2one_cv3.0.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+      model.23.one2one_cv3.0.1 | Sequential | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+        model.23.one2one_cv3.0.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.one2one_cv3.0.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.0.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+        model.23.one2one_cv3.0.1.1 | Conv | parametros: 0 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) 
+          model.23.one2one_cv3.0.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.0.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 64, 64) | salida: (1, 80, 64, 64) canales=80
+      model.23.one2one_cv3.0.2 | Conv2d | parametros: 567 | entrada: (1, 80, 64, 64) | salida: (1, 7, 64, 64) filtro=(1, 1), paso=(1, 1), canales=80->7
+    model.23.one2one_cv3.1 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 7, 32, 32) 
+      model.23.one2one_cv3.1.0 | Sequential | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) 
+        model.23.one2one_cv3.1.0.0 | DWConv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) 
+          model.23.one2one_cv3.1.0.0.conv | Conv2d | parametros: 1152 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) filtro=(3, 3), paso=(1, 1), canales=128->128
+          model.23.one2one_cv3.1.0.0.bn | BatchNorm2d | parametros: 256 | entrada: (1, 128, 32, 32) | salida: (1, 128, 32, 32) canales=128
+        model.23.one2one_cv3.1.0.1 | Conv | parametros: 0 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.one2one_cv3.1.0.1.conv | Conv2d | parametros: 10240 | entrada: (1, 128, 32, 32) | salida: (1, 80, 32, 32) filtro=(1, 1), paso=(1, 1), canales=128->80
+          model.23.one2one_cv3.1.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+      model.23.one2one_cv3.1.1 | Sequential | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+        model.23.one2one_cv3.1.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.one2one_cv3.1.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.1.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+        model.23.one2one_cv3.1.1.1 | Conv | parametros: 0 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) 
+          model.23.one2one_cv3.1.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.1.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 32, 32) | salida: (1, 80, 32, 32) canales=80
+      model.23.one2one_cv3.1.2 | Conv2d | parametros: 567 | entrada: (1, 80, 32, 32) | salida: (1, 7, 32, 32) filtro=(1, 1), paso=(1, 1), canales=80->7
+    model.23.one2one_cv3.2 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 7, 16, 16) 
+      model.23.one2one_cv3.2.0 | Sequential | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.one2one_cv3.2.0.0 | DWConv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) 
+          model.23.one2one_cv3.2.0.0.conv | Conv2d | parametros: 2304 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) filtro=(3, 3), paso=(1, 1), canales=256->256
+          model.23.one2one_cv3.2.0.0.bn | BatchNorm2d | parametros: 512 | entrada: (1, 256, 16, 16) | salida: (1, 256, 16, 16) canales=256
+        model.23.one2one_cv3.2.0.1 | Conv | parametros: 0 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.one2one_cv3.2.0.1.conv | Conv2d | parametros: 20480 | entrada: (1, 256, 16, 16) | salida: (1, 80, 16, 16) filtro=(1, 1), paso=(1, 1), canales=256->80
+          model.23.one2one_cv3.2.0.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+      model.23.one2one_cv3.2.1 | Sequential | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+        model.23.one2one_cv3.2.1.0 | DWConv | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.one2one_cv3.2.1.0.conv | Conv2d | parametros: 720 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) filtro=(3, 3), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.2.1.0.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+        model.23.one2one_cv3.2.1.1 | Conv | parametros: 0 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) 
+          model.23.one2one_cv3.2.1.1.conv | Conv2d | parametros: 6400 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) filtro=(1, 1), paso=(1, 1), canales=80->80
+          model.23.one2one_cv3.2.1.1.bn | BatchNorm2d | parametros: 160 | entrada: (1, 80, 16, 16) | salida: (1, 80, 16, 16) canales=80
+      model.23.one2one_cv3.2.2 | Conv2d | parametros: 567 | entrada: (1, 80, 16, 16) | salida: (1, 7, 16, 16) filtro=(1, 1), paso=(1, 1), canales=80->7

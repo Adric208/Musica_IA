@@ -1,0 +1,38 @@
+{
+    "clases": [
+        "do",
+        "re",
+        "mi",
+        "fa",
+        "sol",
+        "la",
+        "si"
+    ],
+    "total_fotos": 12581,
+    "fotos_correctas": 12581,
+    "fotos_por_revisar": 0,
+    "conteo": {
+        "do": 1291,
+        "re": 1659,
+        "mi": 1356,
+        "fa": 1965,
+        "sol": 1737,
+        "la": 2168,
+        "si": 1876,
+        "fondo": 529
+    },
+    "correctas": {
+        "do": 1291,
+        "re": 1659,
+        "mi": 1356,
+        "fa": 1965,
+        "sol": 1737,
+        "la": 2168,
+        "si": 1876,
+        "fondo": 529
+    },
+    "carpetas": {
+        "images": "manos/images",
+        "labels": "manos/labels"
+    }
+}

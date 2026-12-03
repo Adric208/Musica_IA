@@ -1,0 +1,19 @@
+modelo: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas-4\weights\best.pt
+clases: {0: 'do', 1: 're', 2: 'mi', 3: 'fa', 4: 'sol', 5: 'la', 6: 'si'}
+bloques principales: 24
+modulos y subcapas: 454
+convoluciones: 126
+parametros totales: 2536802
+parametros entrenables: 0
+capas ejecutadas con una imagen: 441
+historial de entrenamiento: C:\Users\minec\Downloads\IA_cazador_genetico_equipo_deep\IA_cazador_genetico_equipo_deep\Musica_IA\resultados\notas-4\results.csv
+epocas registradas: 20
+train/box_loss: primera epoca 0.6076, ultima epoca 0.3019
+train/cls_loss: primera epoca 0.5708, ultima epoca 0.1210
+val/box_loss: primera epoca 0.4087, ultima epoca 0.3151
+val/cls_loss: primera epoca 0.3841, ultima epoca 0.2002
+metrics/precision(B): primera epoca 0.9158, ultima epoca 0.9718
+metrics/recall(B): primera epoca 0.8866, ultima epoca 0.9204
+metrics/mAP50(B): primera epoca 0.9278, ultima epoca 0.9736
+metrics/mAP50-95(B): primera epoca 0.8764, ultima epoca 0.9327
+los parametros entrenables indican que pueden aprender, no prueban por si solos que ya se entrenaron

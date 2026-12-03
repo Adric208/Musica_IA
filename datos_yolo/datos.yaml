@@ -1,0 +1,12 @@
+path: "C:/Users/Intel i5/Downloads/Musica_IA-main/datos_yolo"
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: do
+  1: re
+  2: mi
+  3: fa
+  4: sol
+  5: la
+  6: si
